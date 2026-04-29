@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Salesforce MCP Tester Guide</title>
+    <style>
+      :root {
+        --ink: #202224;
+        --muted: #5d6670;
+        --accent: #b0461a;
+        --panel: #fffdf9;
+        --line: #dfd6ca;
+        --bg: #f6efe5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Calibri, Arial, sans-serif;
+        color: var(--ink);
+        background: linear-gradient(180deg, #f4eadc 0%, #fbf7f1 100%);
+      }
+
+      .page {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 40px 32px 80px;
+      }
+
+      .hero {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 18px 40px rgba(85, 57, 32, 0.1);
+      }
+
+      h1, h2, h3 {
+        margin-bottom: 10px;
+        color: #2b241d;
+      }
+
+      h1 {
+        font-size: 34px;
+        margin-top: 0;
+      }
+
+      h2 {
+        font-size: 22px;
+        margin-top: 34px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      p, li {
+        font-size: 15px;
+        line-height: 1.65;
+      }
+
+      .lead {
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      .card {
+        margin-top: 18px;
+        background: rgba(255, 253, 249, 0.92);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px 20px;
+      }
+
+      code, pre {
+        font-family: Consolas, "Courier New", monospace;
+      }
+
+      pre {
+        background: #fff7eb;
+        border: 1px solid #eadcc9;
+        border-radius: 12px;
+        padding: 14px;
+        overflow-x: auto;
+        white-space: pre-wrap;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: #f6dfcc;
+        color: #7d3411;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      ul {
+        padding-left: 20px;
+      }
+
+      @media print {
+        body {
+          background: white;
+        }
+
+        .page {
+          max-width: none;
+          padding: 0;
+        }
+
+        .hero,
+        .card {
+          box-shadow: none;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .page {
+          padding: 20px 16px 48px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <section class="hero">
+        <div class="badge">Local User Guide</div>
+        <h1>Salesforce MCP Tester</h1>
+        <p class="lead">A local module-wise testing assistant that imports structured test cases, generates Playwright automation, and helps testers review or execute the generated scripts for Salesforce workflows.</p>
+      </section>
+
+      <section class="card">
+        <h2>1. What this app does</h2>
+        <p>This application helps a tester convert structured manual test cases into Playwright scripts using a module-wise flow.</p>
+        <ul>
+          <li>Imports CSV or XLSX test case files</li>
+          <li>Groups tests by module</li>
+          <li>Maps supported actions into Playwright automation steps</li>
+          <li>Generates module-based Playwright spec files</li>
+          <li>Supports review-first and generate-and-run workflows</li>
+          <li>Tracks execution runs in the UI</li>
+        </ul>
+      </section>
+
+      <section class="grid">
+        <section class="card">
+          <h2>2. Prerequisites</h2>
+          <ul>
+            <li>Node.js 18 or newer</li>
+            <li>npm</li>
+            <li>Local repository checkout</li>
+            <li>Salesforce Sandbox credentials</li>
+            <li>A browser usable by Playwright</li>
+          </ul>
+        </section>
+        <section class="card">
+          <h2>3. App location</h2>
+          <ul>
+            <li>apps/salesforce-mcp-tester</li>
+            <li>generated-tests for created specs</li>
+            <li>testcase-template.csv for input format</li>
+            <li>.env for local Salesforce configuration</li>
+          </ul>
+        </section>
+      </section>
+
+      <section class="card">
+        <h2>4. Install</h2>
+        <pre>cd apps/salesforce-mcp-tester
+npm install</pre>
+        <p>If PowerShell blocks npm, use:</p>
+        <pre>npm.cmd install</pre>
+      </section>
+
+      <section class="card">
+        <h2>5. Configure</h2>
+        <pre>copy .env.example .env</pre>
+        <p>Update the values in the local environment file:</p>
+        <pre>PORT=4300
+SF_LOGIN_URL=https://test.salesforce.com
+SF_USERNAME=your.username@example.com
+SF_PASSWORD=your-password-and-token
+SF_BROWSER=chrome
+SF_HEADLESS=false
+AUTO_RUN_DEFAULT=false</pre>
+      </section>
+
+      <section class="card">
+        <h2>6. Start</h2>
+        <pre>npm run start</pre>
+        <p>PowerShell alternative:</p>
+        <pre>npm.cmd run start</pre>
+        <p>Then open:</p>
+        <pre>http://localhost:4300</pre>
+      </section>
+
+      <section class="card">
+        <h2>7. Input file format</h2>
+        <p>Use the starter CSV template provided with the app.</p>
+        <p>Required columns:</p>
+        <ul>
+          <li>module</li>
+          <li>test_name</li>
+          <li>step_order</li>
+          <li>action</li>
+        </ul>
+        <p>Optional columns:</p>
+        <ul>
+          <li>test_case_id</li>
+          <li>target</li>
+          <li>value</li>
+          <li>expected</li>
+          <li>url</li>
+          <li>notes</li>
+        </ul>
+        <p>Supported actions:</p>
+        <ul>
+          <li>navigate</li>
+          <li>open_url</li>
+          <li>click</li>
+          <li>type</li>
+          <li>enter_text</li>
+          <li>press_enter</li>
+          <li>hover</li>
+          <li>select</li>
+          <li>assert_text</li>
+          <li>assert_url</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>8. How to use the app</h2>
+        <ol>
+          <li>Start the application locally</li>
+          <li>Upload a CSV or XLSX file in the Import Test Cases section</li>
+          <li>Select the imported dataset</li>
+          <li>Click Generate (Review First) to create scripts only</li>
+          <li>Or click Generate + Auto Run to create and execute immediately</li>
+          <li>Review generated files inside generated-tests</li>
+          <li>Run one module manually by entering the module slug and clicking Run Module</li>
+          <li>Refresh the Runs section to inspect run status</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>9. Output</h2>
+        <p>The app writes one Playwright spec file per module into generated-tests.</p>
+        <p>Examples:</p>
+        <ul>
+          <li>course-management.spec.ts</li>
+          <li>lead-management.spec.ts</li>
+          <li>user-administration.spec.ts</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>10. Current limitations</h2>
+        <ul>
+          <li>Storage is in memory only</li>
+          <li>Run history is lost when the app restarts</li>
+          <li>Complex Salesforce pages may need selector refinement</li>
+          <li>Only the currently mapped actions are supported</li>
+          <li>Generated scripts should still be reviewed by a tester</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>11. Troubleshooting</h2>
+        <ul>
+          <li>If the app does not start, verify Node.js version, dependencies, and the selected port</li>
+          <li>If upload fails, verify required columns and non-empty file content</li>
+          <li>If a run fails, verify credentials, browser availability, and generated module names</li>
+          <li>If npm is blocked in PowerShell, use npm.cmd</li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>

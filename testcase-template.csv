@@ -1,0 +1,6 @@
+module,test_case_id,test_name,step_order,action,target,value,expected,url,notes
+course management,CM_001,Create course happy path,1,navigate,,,,https://test.salesforce.com,Open sandbox login
+course management,CM_001,Create course happy path,2,type,Username input,${SF_USERNAME},,,Fill username
+course management,CM_001,Create course happy path,3,type,Password input,${SF_PASSWORD},,,Fill password
+course management,CM_001,Create course happy path,4,click,Log In button,,,,Submit login
+course management,CM_001,Create course happy path,5,assert_text,,,Home,,Landing page check

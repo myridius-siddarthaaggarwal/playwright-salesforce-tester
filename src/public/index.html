@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salesforce MCP Tester</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel hero">
+        <h1>Salesforce MCP Manual Tester</h1>
+        <p>Upload CSV or XLSX test cases, generate module-wise Playwright scripts, review, and run.</p>
+      </section>
+
+      <section class="panel">
+        <h2>1. Import Test Cases</h2>
+        <form id="uploadForm">
+          <input id="fileInput" type="file" accept=".csv,.xlsx,.xls" required />
+          <button type="submit">Upload</button>
+        </form>
+        <pre id="importResult"></pre>
+      </section>
+
+      <section class="panel">
+        <h2>2. Generate Scripts</h2>
+        <div class="row">
+          <label for="datasetSelect">Dataset</label>
+          <select id="datasetSelect"></select>
+        </div>
+        <div class="row">
+          <button id="generateReviewBtn">Generate (Review First)</button>
+          <button id="generateAutoBtn">Generate + Auto Run</button>
+        </div>
+        <pre id="generateResult"></pre>
+      </section>
+
+      <section class="panel">
+        <h2>3. Run Module</h2>
+        <div class="row">
+          <label for="moduleInput">Module name</label>
+          <input id="moduleInput" placeholder="course-management" />
+          <button id="runModuleBtn">Run Module</button>
+        </div>
+        <pre id="runResult"></pre>
+      </section>
+
+      <section class="panel">
+        <h2>Runs</h2>
+        <button id="refreshRunsBtn">Refresh Runs</button>
+        <pre id="runsResult"></pre>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
